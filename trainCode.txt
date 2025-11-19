@@ -1,0 +1,174 @@
+----HIT Test------------
+
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment standard-32-0.7-0 > trainTest1.log &
+
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment standard-32-0.7-0 > trainTest2.log &
+
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment standard-32-0.7-0 > trainTest3.log &
+
+
+--------------------------
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 64 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment standard-64-0.7-0 > Fstandard-64-0.7-0.log &
+
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 64 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment standard-64-0.7-0 > Cstandard-64-0.7-0.log &
+
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 64 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment standard-64-0.7-0 > Nstandard-64-0.7-0.log &
+
+
+----
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment test > test1.log &
+
+
+
+--------------------------------------   Inc-Hashing   OpenI --------------------------------------
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 0 --comment formal-openi-64-7-0 > openi-64-7-0.log &     
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 1 --comment formal-openi-64-7-1 > openi-64-7-1.log &     
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 2 --comment formal-openi-64-7-2 > openi-64-7-2.log &     
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0 --missing_type 3 --comment formal-openi-64-7-3 > openi-64-NOmissing.log &  
+
+
+----------------------------------------------------------------
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment formal-openi-32-7-0 > openi-32-7-0.log &     
+ 
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 1 --comment formal-openi-32-7-1 > openi-32-7-1.log &     
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 2 --comment formal-openi-32-7-2 > openi-32-7-2.log &     
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0 --missing_type 3 --comment formal-openi-32-7-3 > openi-32-NOmissing.log &  
+
+-------------------------------------------------------------------run now, plz check before running  32bits / 64bits
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 0 --comment formal-openi-16-7-0 > openi-16-7-0.log &
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 1 --comment formal-openi-16-7-1 > openi-16-7-1.log &
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 2 --comment formal-openi-16-7-2 > openi-16-7-2.log &
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0 --missing_type 3 --comment formal-openi-16-7-3 > openi-16-NOmissing.log &
+
+
+
+
+
+
+-------------- test tensor error ------------
+
+OpenI
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0 --missing_type 3 --comment test1.1 > test1.1.log &
+
+OpenI - 0
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 0 --comment test2.1 > test2.1.log &
+inner MSE : pred.shape= torch.Size([64, 32, 45])
+inner MSE : real.shape= torch.Size([64, 32, 60])
+
+OpenI - 1
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 32 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 1 --comment test2.2 > test2.2.log &
+
+
+OpenI - 2
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset openi --query-num 500 --train-num 1000 --result-name "RESULT_MITH_OPENI" --epochs 300 --batch-size 32 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 2 --comment test2.3 > test2.3.log &
+
+
+--------------------------------------   Inc-Hashing   MIMIC --------------------------------------
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 0 --comment formal-MIMIC-64-7-0 > MIMIC-64-7-0.log &     
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 1 --comment formal-MIMIC-64-7-1 > MIMIC-64-7-1.log &     
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0.7 --missing_type 2 --comment formal-MIMIC-64-7-2 > MIMIC-64-7-2.log &     
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 64 --missing_ratio 0 --missing_type 3 --comment formal-MIMIC-64-7-3 > MIMIC-64-NOmissing.log &  
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 0 --comment formal-MIMIC-32-7-0 > MIMIC-32-7-0.log &     
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 1 --comment formal-MIMIC-32-7-1 > MIMIC-32-7-1.log &     
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0.7 --missing_type 2 --comment formal-MIMIC-32-7-2 > MIMIC-32-7-2.log &     
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 32 --missing_ratio 0 --missing_type 3 --comment formal-MIMIC-32-7-3 > MIMIC-32-NOmissing.log &  
+
+------------------------------------------------------------------------------------------------------------------------
+
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 0 --comment formal-MIMIC-16-7-0 > MIMIC-16-7-0.log &
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 1 --comment formal-MIMIC-16-7-1 > MIMIC-16-7-1.log &     
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0.7 --missing_type 2 --comment formal-MIMIC-16-7-2 > MIMIC-16-7-2.log &     
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --epochs 50 --batch-size 64 --max-words 64 --k-bits 16 --missing_ratio 0 --missing_type 3 --comment formal-MIMIC-16-7-3 > MIMIC-16-NOmissing.log &  
+
+
+
+--------------------------------------------------  08 15
+test
+
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --dataset MIMIC --query-num 500 --train-num 1000 --result-name "RESULT_MITH_MIMIC" --k-bits 64 --pretrained=./RESULT_MITH_MIMIC/MIMIC_64/2025-07-20_00-22-33_mt=3_formal-MIMIC-64-7-3/model.pth --epochs 50 --batch-size 64 --max-words 64  --missing_ratio 0.7 --missing_type 0 --comment justTestTest > TestTestMIMIC.log &
+
+
+
+
+-----------0825------------16bit-----------------3 base dataset---------------3 setting
+
+------Inc-hashing
+
+----setting 0
+
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment painting-16-0.7-0 > pM-16-0.7-0.log &    -run begin at 0826,11:34
+
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment painting-16-0.7-0 > pC-16-0.7-0.log &        -run begin at 0826,11:34
+
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 0 --comment painting-16-0.7-0 > pN-16-0.7-0.log &        -run begin at 0826,11:34
+
+
+-------
+
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 1 --comment painting-16-0.7-1 > pM-16-0.7-1.log &       -run begin at 0826,11:35
+
+
+CUDA_VISIBLE_DEVICES=0 nohup python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 1 --comment painting-16-0.7-1 > pC-16-0.7-1.log &   -run begin at 0826,15:47
+
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 1 --comment painting-16-0.7-1 > pN-16-0.7-1.log &  -run begin at 0826,15:47
+
+-------
+
+
+
+CUDA_VISIBLE_DEVICES=1 nohup python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 2 --comment painting-16-0.7-2 > pM-16-0.7-2.log &
+
+
+CUDA_VISIBLE_DEVICES=2 nohup python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 2 --comment painting-16-0.7-2 > pC-16-0.7-2.log &
+
+
+CUDA_VISIBLE_DEVICES=3 nohup python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 16 --batch-size 64 --missing_ratio 0.7 --missing_type 2 --comment painting-16-0.7-2 > pN-16-0.7-2.log &
+
+
+
+
+
+
+
+
+
+
+

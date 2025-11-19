@@ -1,0 +1,2 @@
+python main.py --is-train --dataset coco --query-num 5000 --train-num 10000 --result-name "RESULT_MITH_COCO" --k-bits 32 --missing_ratio=0.7 --missing_type=2 --batch-size=32 --comment 真的new_base32_mt=2
+python main.py --is-train --dataset nuswide --query-num 2100 --train-num 10500 --result-name "RESULT_MITH_NUSWIDE" --k-bits 32 --missing_ratio=0.7 --missing_type=0 --comment 真的new_base32_mt=0

@@ -1,0 +1,2 @@
+python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 16 --missing_ratio=0.7 --missing_type=0  --hyper-mu=500 --comment MU=500
+python main.py --is-train --dataset flickr25k --query-num 2000 --train-num 10000 --result-name "RESULT_MITH_FLICKR" --k-bits 16 --missing_ratio=0.7 --missing_type=0  --hyper-mu=1000 --comment MU=1000
